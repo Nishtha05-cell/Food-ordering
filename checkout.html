@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="checkout-page">
+    <h1>Checkout</h1>
+
+    <!-- Cart Summary -->
+    <div id="cartSummary"></div>
+
+    <hr>
+
+    <!-- User Details -->
+    <input type="text" id="fullName" placeholder="Full Name" required>
+    <input type="text" id="address" placeholder="Address" required>
+    <input type="text" id="phone" placeholder="Phone Number (10 digits)" required>
+
+    <button id="placeOrderBtn">Place Order</button>
+
+    <h2 id="orderMsg"></h2>
+</div>
+
+<script>
+    // Load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Display cart summary
+    function displayCart() {
+        const cartSummary = document.getElementById("cartSummary");
+
+        if(cart.length === 0){
+            cartSummary.innerHTML = "<p>Your cart is empty.</p>";
+            return;
+        }
+
+        let html = "<ul>";
+        let subtotal = 0;
+
+        cart.forEach(item=>{
+            html += `<li>${item.name} - ₹${item.price} x ${item.qty || 1}</li>`;
+            subtotal += item.price * (item.qty || 1);
+        });
+
+        let gst = subtotal * 0.05;
+        let delivery = subtotal > 0 ? 40 : 0;
+        let total = subtotal + gst + delivery;
+
+        html += "</ul>";
+        html += `<p>Subtotal: ₹${subtotal}</p>`;
+        html += `<p>GST (5%): ₹${gst.toFixed(2)}</p>`;
+        html += `<p>Delivery: ₹${delivery}</p>`;
+        html += `<h3>Total: ₹${total.toFixed(2)}</h3>`;
+
+        cartSummary.innerHTML = html;
+    }
+
+    // Initial display
+    window.onload = displayCart;
+
+    // Place Order Button
+   // Replace the inside of your btn.addEventListener("click", ...)
+const btn = document.getElementById("placeOrderBtn");
+btn.addEventListener("click", function(){
+    const name = document.getElementById("fullName").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if(!name || !address || !phone){
+        alert("Please fill all details!");
+        return;
+    }
+
+    // Save user info temporarily for the final receipt
+    const orderDetails = { name, address, phone };
+    localStorage.setItem("customerInfo", JSON.stringify(orderDetails));
+
+    // Redirect to Payment Page
+    window.location.href = "payment.html";
+});
+
+    // Place Order Button
+    const placeOrderBtn = document.getElementById("placeOrderBtn");
+    placeOrderBtn.addEventListener("click", function() {
+        const name = document.getElementById("fullName").value.trim();
+        const address = document.getElementById("address").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+
+        const formattedPhone = "+91" + phoneDigits;
+
+        // ✅ Show success message
+        document.getElementById("orderMsg").innerHTML =
+            `✅ Your order has been placed successfully!<br>
+            Name: ${name}<br>
+            Phone: ${formattedPhone}`;
+
+        // Clear cart
+        localStorage.removeItem("cart");
+        cart = [];
+        displayCart();
+    });
+</script>
+
+</body>
+</html>

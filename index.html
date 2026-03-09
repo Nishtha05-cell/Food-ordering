@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodie Express</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>🍔 Foodie Express</h1>
+
+<input type="text" id="search" placeholder="Search food..." onkeyup="searchFood()">
+
+<br><br>
+
+<button onclick="filterFood('all')">All</button>
+<button onclick="filterFood('fastfood')">Fast Food</button>
+<button onclick="filterFood('indian')">Indian</button>
+<button onclick="filterFood('dessert')">Dessert</button>
+</header>
+
+<section class="menu" id="menu">
+
+<!-- FAST FOOD -->
+<div class="food fastfood">
+<img src="https://thumbs.dreamstime.com/z/classic-margarita-pizza-italian-pizza-restaurant-menu-classic-margarita-pizza-pizza-dinner-101000790.jpg">
+<h3>Pizza</h3>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<p>₹250</p>
+<button onclick="addToCart('Pizza',250)">Add to Cart</button>
+</div>
+
+<div class="food fastfood">
+<img src="https://thumbs.dreamstime.com/z/cheese-burger-grilled-meat-cheese-tomato-craft-paper-wooden-surface-fast-food-template-61421095.jpg">
+<h3>Burger</h3>
+<div class="rating">⭐⭐⭐⭐</div>
+<p>₹120</p>
+<button onclick="addToCart('Burger',120)">Add to Cart</button>
+</div>
+
+<div class="food fastfood">
+<img src="https://allthenoodles.com/wp-content/uploads/2024/10/hakka-noodles-platter-11.jpg">
+<h3>Noodles</h3>
+<div class="rating">⭐⭐⭐⭐</div>
+<p>₹150</p>
+<button onclick="addToCart('Noodles',150)">Add to Cart</button>
+</div>
+
+<div class="food fastfood">
+<img src="https://img.freepik.com/premium-photo/classic-hotdog-landscape-closeup_331851-137.jpg">
+<h3>Hot Dog</h3>
+<div class="rating">⭐⭐⭐⭐</div>
+<p>₹140</p>
+<button onclick="addToCart('Hot Dog',140)">Add to Cart</button>
+</div>
+
+<div class="food fastfood">
+<img src="https://static.vecteezy.com/system/resources/thumbnails/034/904/621/small/savory-french-fries-cuisine-freshly-prepared-to-perfection-generative-ai-photo.jpg">
+<h3>French Fries</h3>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<p>₹90</p>
+<button onclick="addToCart('French Fries',90)">Add to Cart</button>
+</div>
+
+<!-- INDIAN FOOD -->
+<div class="food indian">
+<img src="https://m.media-amazon.com/images/I/81j-Ml3dQfL._AC_UF894,1000_QL80_.jpg">
+<h3>Biryani</h3>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<p>₹220</p>
+<button onclick="addToCart('Biryani',220)">Add to Cart</button>
+</div>
+
+<div class="food indian">
+<img src="https://t3.ftcdn.net/jpg/18/05/26/40/360_F_1805264046_iGWcxbRW05YcVAFk0XitZRYsoiZlFzlz.jpg">
+<h3>Paneer Tikka</h3>
+<div class="rating">⭐⭐⭐⭐</div>
+<p>₹210</p>
+<button onclick="addToCart('Paneer Tikka',210)">Add to Cart</button>
+</div>
+
+<div class="food indian">
+<img src="https://thumbs.dreamstime.com/b/butter-chicken-curry-27409035.jpg">
+<h3>Butter Chicken</h3>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<p>₹260</p>
+<button onclick="addToCart('Butter Chicken',260)">Add to Cart</button>
+</div>
+
+<div class="food indian">
+<img src="https://media.istockphoto.com/id/1285118162/photo/indian-chicken-curry-directly-above-photo.jpg?s=612x612&w=0&k=20&c=cLpnqCvnOVhNEix5TuZ1fljh4maYKMpKNr3pOe27cVY=">
+<h3>Chicken Curry</h3>
+<div class="rating">⭐⭐⭐⭐</div>
+<p>₹240</p>
+<button onclick="addToCart('Chicken Curry',240)">Add to Cart</button>
+</div>
+
+<div class="food indian">
+<img src="https://www.spiceandcolour.com/wp-content/uploads/2021/05/DSC_0257_editado.jpg">
+<h3>Dal Tadka</h3>
+<div class="rating">⭐⭐⭐⭐</div>
+<p>₹130</p>
+<button onclick="addToCart('Dal Tadka',130)">Add to Cart</button>
+</div>
+
+<!-- DESSERT -->
+<div class="food dessert">
+<img src="https://www.nicepng.com/png/detail/5-52363_vanilla-icecream-ice-cream-images-hd-png.png">
+<h3>Ice Cream</h3>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<p>₹90</p>
+<button onclick="addToCart('Ice Cream',90)">Add to Cart</button>
+</div>
+
+<div class="food dessert">
+<img src="https://png.pngtree.com/thumb_back/fh260/background/20240731/pngtree-glasses-of-chocolate-milkshake-with-bananas-and-chunks-image_16119231.jpg">
+<h3>Milkshake</h3>
+<div class="rating">⭐⭐⭐⭐</div>
+<p>₹110</p>
+<button onclick="addToCart('Milkshake',110)">Add to Cart</button>
+</div>
+
+<div class="food dessert">
+<img src="https://media.istockphoto.com/id/1370520449/photo/slice-of-chocolate-cake-with-glaze.jpg?s=612x612&w=0&k=20&c=KK-h7w4l0FNA0YMWvkr1X8UrAAB77z0f5tTByBYgReM=">
+<h3>Chocolate Cake</h3>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<p>₹120</p>
+<button onclick="addToCart('Chocolate Cake',120)">Add to Cart</button>
+</div>
+
+<div class="food dessert">
+<img src="https://thumbs.dreamstime.com/b/stunning-pink-donut-landscape-artistic-food-photography-white-background-closeup-dessert-image-captures-immerse-353320497.jpg">
+<h3>Donut</h3>
+<div class="rating">⭐⭐⭐⭐</div>
+<p>₹80</p>
+<button onclick="addToCart('Donut',80)">Add to Cart</button>
+</div>
+
+<div class="food dessert">
+<img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c">
+<h3>Brownie</h3>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<p>₹100</p>
+<button onclick="addToCart('Brownie',100)">Add to Cart</button>
+</div>
+
+</section>
+
+<section class="cart">
+<h2>🛒 Cart Items</h2>
+<ul id="cartItems"></ul>
+
+<h3>Subtotal: ₹<span id="subtotal">0</span></h3>
+<h3>Delivery: ₹<span id="delivery">0</span></h3>
+<h3>GST (5%): ₹<span id="gst">0</span></h3>
+
+<h2>Total: ₹<span id="total">0</span></h2>
+<!-- USP Section -->
+<section class="usp">
+  <div class="usp-item">🚀 Fast Delivery in under 30 minutes</div>
+  <div class="usp-item">🍴 Fresh & Quality Ingredients</div>
+  <div class="usp-item">💰 Exciting Offers Every Week</div>
+  <div class="usp-item">💳 Multiple Payment Options</div>
+</section>
+
+<a href="checkout.html">
+<button class="checkout">Checkout</button>
+</a>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

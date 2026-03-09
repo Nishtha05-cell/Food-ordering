@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Foodie Express</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .payment-container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .payment-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .payment-option:hover {
+            border-color: #ff5722;
+            background: #fff5f2;
+        }
+        .payment-option input {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="payment-container">
+    <h1>Select Payment Method</h1>
+    <h2 id="payAmount">Total to Pay: ₹0</h2>
+
+    <div class="payment-option" onclick="selectOption('upi')">
+        <span>📱 UPI (Google Pay / PhonePe)</span>
+        <input type="radio" name="payMethod" id="upi">
+    </div>
+
+    <div class="payment-option" onclick="selectOption('card')">
+        <span>💳 Debit / Credit Card</span>
+        <input type="radio" name="payMethod" id="card">
+    </div>
+
+    <div class="payment-option" onclick="selectOption('cod')">
+        <span>💵 Cash on Delivery</span>
+        <input type="radio" name="payMethod" id="cod">
+    </div>
+
+    <button id="finalPayBtn" class="checkout" style="margin-top: 20px;">Pay Now</button>
+</div>
+
+<script>
+    // 1. Get total from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+    let total = subtotal + (subtotal * 0.05) + (subtotal > 0 ? 40 : 0);
+    
+    document.getElementById("payAmount").innerText = `Total to Pay: ₹${total.toFixed(2)}`;
+
+    function selectOption(id) {
+        document.getElementById(id).checked = true;
+    }
+
+    document.getElementById("finalPayBtn").addEventListener("click", function() {
+        const selected = document.querySelector('input[name="payMethod"]:checked');
+        if(!selected) {
+            alert("Please select a payment method!");
+            return;
+        }
+
+        // Simulate Processing
+        this.innerText = "Processing...";
+        this.disabled = true;
+
+        setTimeout(() => {
+            alert("Payment Successful! Your food is on the way. 🏎️");
+            localStorage.removeItem("cart"); // Clear cart after success
+            window.location.href = "index.html"; // Back to home
+        }, 2000);
+    });
+</script>
+<script>
+    // 1. Initial Setup: Calculate Total
+    window.onload = function() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let subtotal = cart.reduce((acc, item) => acc + (item.price * (item.qty || 1)), 0);
+        let gst = subtotal * 0.05;
+        let delivery = subtotal > 0 ? 40 : 0;
+        let total = subtotal + gst + delivery;
+        
+        document.getElementById("payAmount").innerText = `Total to Pay: ₹${total.toFixed(2)}`;
+    };
+
+    // 2. Toggle Card Form Visibility
+    function togglePaymentFields(method) {
+        document.getElementById(method + '_radio').checked = true;
+        const cardForm = document.getElementById('cardDetails');
+        
+        // Only show card form if 'card' is selected
+        if (cardForm) {
+            cardForm.style.display = (method === 'card') ? 'block' : 'none';
+        }
+    }
+
+    // 3. The "Place Order" Logic
+    document.getElementById("finalPayBtn").addEventListener("click", function() {
+        const selectedMethod = document.querySelector('input[name="payMethod"]:checked');
+        
+        if(!selectedMethod) {
+            alert("Please select a payment method!");
+            return;
+        }
+
+        // Logic for Cash on Delivery (Immediate Success)
+        if(selectedMethod.id === 'cod_radio') {
+            processOrder("✅ Your order has been placed! Please keep ₹ cash ready.");
+        } 
+        
+        // Logic for Card (Requires details)
+        else if(selectedMethod.id === 'card_radio') {
+            const cardNum = document.getElementById('cardNumber').value.trim();
+            if(cardNum.length < 16) {
+                alert("Please enter a valid 16-digit card number!");
+                return;
+            }
+            processOrder("💳 Card Payment Successful! Your order is placed.");
+        }
+
+        // Logic for UPI
+        else if(selectedMethod.id === 'upi_radio') {
+            processOrder("📱 UPI Payment Received! Your order is placed.");
+        }
+    });
+
+    // Helper function to finish the order
+    function processOrder(message) {
+        const btn = document.getElementById("finalPayBtn");
+        btn.innerHTML = "Processing Order...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+            alert(message);
+            localStorage.removeItem("cart"); // Clears the food items
+            window.location.href = "index.html"; // Takes user back to start
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
